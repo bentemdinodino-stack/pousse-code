@@ -64,3 +64,28 @@ Chaque `git push` sur la branche connectée déclenchera ensuite un nouveau dép
 - Les langages nécessitant une compilation serveur (C, C++, Java, PHP, etc.) ne sont pas exécutés par ce site. Il faudra ajouter un service de compilation sécurisé si cette fonction devient nécessaire.
 - Python est exécuté localement dans le navigateur par Pyodide et nécessite le chargement de sa bibliothèque depuis un CDN.
 - Le site n'a actuellement ni compte utilisateur, ni base de données, ni sauvegarde cloud. Les exemples de code sont sauvegardés localement sur l'appareil.
+
+## Compilation multi-langages (Judge0)
+
+L'éditeur utilise les fonctions serveur Vercel `api/execute.js` et `api/result.js` pour envoyer les programmes à Judge0. La clé d'authentification éventuelle reste côté serveur.
+
+Langages configurés avec Judge0 CE : C, C++, C#, Java, JavaScript, Python, PHP, Bash, Go, Ruby, Rust, TypeScript, Assembleur NASM, Fortran et Pascal. SQL, PowerShell et Kotlin ne sont pas activés par cette configuration CE.
+
+Variables d'environnement facultatives dans Vercel :
+- `JUDGE0_API_URL` : URL de l'instance Judge0 (par défaut `https://ce.judge0.com`).
+- `JUDGE0_AUTH_TOKEN` : jeton `X-Auth-Token` si l'instance en exige un.
+
+Ne place jamais une clé API dans le JavaScript du navigateur.
+
+### Lancer localement avec les fonctions API
+
+Le serveur Python `http.server` sert uniquement les fichiers statiques et ne peut pas exécuter les fonctions `api/`. Pour tester la compilation localement, utilise Vercel CLI :
+
+```bash
+npm install
+npx vercel login
+npx vercel link
+npx vercel dev
+```
+
+Puis ouvre l'URL locale affichée par Vercel CLI. Au premier lancement, le projet doit être lié au projet Vercel correspondant.
