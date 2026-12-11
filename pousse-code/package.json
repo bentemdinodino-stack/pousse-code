@@ -1,9 +1,7 @@
+
 {
   "name": "pousse-code",
   "version": "1.1.0",
   "private": true,
-  "description": "Éditeur pédagogique multi-langages Pousse Code",
-  "scripts": {
-    "dev": "vercel dev"
-  }
+  "description": "Éditeur pédagogique multi-langages Pousse Code"
 }
